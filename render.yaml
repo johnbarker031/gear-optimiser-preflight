@@ -1,0 +1,15 @@
+# Gear Optimiser — hosting connectivity preflight ONLY.
+#
+# This blueprint deploys a single static page. It is NOT the Beta deployment:
+# there is no application code, no API credential, no environment secret,
+# no database and no persistent disk.
+#
+# Static sites on Render's free tier do not sleep, so the page loads immediately
+# and a slow response cannot be mistaken for corporate filtering.
+services:
+  - type: web
+    name: gear-optimiser-preflight
+    runtime: static
+    staticPublishPath: .
+    buildCommand: ""
+    plan: free
